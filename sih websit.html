@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoServe - SIH26089</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f7faf8;
+}
+.navbar {
+    background: #145c42;
+}
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+.hero {
+    background: #dff4e8;
+    padding: 75px 20px;
+    text-align: center;
+}
+.hero h1 {
+    color: #145c42;
+    font-weight: bold;
+}
+.btn-green {
+    background: #198754;
+    color: white;
+}
+.btn-green:hover {
+    background: #126b40;
+    color: white;
+}
+.section {
+    padding: 55px 15px;
+}
+.service-card {
+    border: none;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 3px 12px #00000012;
+    transition: 0.3s;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+}
+.service-icon {
+    font-size: 40px;
+}
+footer {
+    background: #145c42;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">CoServe</a>
+
+<button class="navbar-toggler bg-light" data-bs-toggle="collapse"
+data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#provider">Join as Provider</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container">
+<h1>Welcome to CoServe!</h1>
+<h4>Your Community, Your Services, Your Opportunity.</h4>
+<p class="mt-3">
+Find trusted local workers for all your household
+and community needs.
+</p>
+<a href="#services" class="btn btn-green mt-3">Explore Services</a>
+<a href="#provider" class="btn btn-outline-success mt-3">Become a Provider</a>
+</div>
+</section>
+
+<!-- SEARCH -->
+<section class="container section text-center">
+<h2>Find Your Service</h2>
+<p>Search for the service you need</p>
+
+<input type="text" id="search"
+class="form-control w-75 mx-auto"
+placeholder="Search cleaning, plumbing, electrical..."
+onkeyup="searchService()">
+</section>
+
+<!-- SERVICES -->
+<section class="section container" id="services">
+<h2 class="text-center mb-4">Our Services</h2>
+
+<div class="row g-4" id="serviceList">
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">🧹</div>
+<h5>Cleaning</h5>
+<p>House and office cleaning services.</p>
+<button class="btn btn-green"
+onclick="book('Cleaning')">Book Now</button>
+</div>
+</div>
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">🔧</div>
+<h5>Plumbing</h5>
+<p>Water pipes and plumbing repairs.</p>
+<button class="btn btn-green"
+onclick="book('Plumbing')">Book Now</button>
+</div>
+</div>
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">💡</div>
+<h5>Electrical</h5>
+<p>Electrical installation and repairs.</p>
+<button class="btn btn-green"
+onclick="book('Electrical')">Book Now</button>
+</div>
+</div>
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">🌱</div>
+<h5>Gardening</h5>
+<p>Garden maintenance and landscaping.</p>
+<button class="btn btn-green"
+onclick="book('Gardening')">Book Now</button>
+</div>
+</div>
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h5>Painting</h5>
+<p>Home painting and maintenance.</p>
+<button class="btn btn-green"
+onclick="book('Painting')">Book Now</button>
+</div>
+</div>
+
+<div class="col-md-4 service">
+<div class="service-card">
+<div class="service-icon">🚚</div>
+<h5>Moving Help</h5>
+<p>House shifting and moving assistance.</p>
+<button class="btn btn-green"
+onclick="book('Moving Help')">Book Now</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- BOOKING -->
+<section class="section bg-light" id="booking">
+<div class="container">
+<h2 class="text-center mb-4">Book a Service</h2>
+
+<div class="card p-4 mx-auto shadow"
+style="max-width:550px">
+
+<form id="bookingForm">
+
+<label class="form-label">Customer Name</label>
+<input type="text" id="customer"
+class="form-control mb-3" required>
+
+<label class="form-label">Phone Number</label>
+<input type="tel" id="phone"
+class="form-control mb-3"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<label class="form-label">Select Service</label>
+<select id="serviceType"
+class="form-select mb-3" required>
+<option value="">Choose Service</option>
+<option>Cleaning</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>Gardening</option>
+<option>Painting</option>
+<option>Moving Help</option>
+</select>
+
+<label class="form-label">Address</label>
+<textarea id="address"
+class="form-control mb-3" required></textarea>
+
+<label class="form-label">Booking Date</label>
+<input type="date" id="date"
+class="form-control mb-3" required>
+
+<button class="btn btn-green w-100">
+Confirm Booking
+</button>
+
+</form>
+
+<p id="message" class="text-success text-center mt-3"></p>
+</div>
+</div>
+</section>
+
+<!-- PROVIDER -->
+<section class="section container" id="provider">
+<h2 class="text-center">Become a Service Provider</h2>
+<p class="text-center">
+Join our cooperative community and find job opportunities.
+</p>
+
+<div class="card p-4 mx-auto shadow"
+style="max-width:550px">
+
+<form id="providerForm">
+
+<label class="form-label">Your Name</label>
+<input type="text" id="workerName"
+class="form-control mb-3" required>
+
+<label class="form-label">Phone Number</label>
+<input type="tel" id="workerPhone"
+class="form-control mb-3"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<label class="form-label">Your Skill</label>
+<select id="skill" class="form-select mb-3" required>
+<option value="">Choose your skill</option>
+<option>Cleaning</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>Gardening</option>
+<option>Painting</option>
+<option>Moving Help</option>
+</select>
+
+<label class="form-label">Your Location</label>
+<input type="text" id="location"
+class="form-control mb-3" required>
+
+<button class="btn btn-green w-100">
+Register as Provider
+</button>
+
+</form>
+
+<p id="providerMessage"
+class="text-success text-center mt-3"></p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section text-center bg-light" id="about">
+<div class="container">
+<h2>About CoServe</h2>
+<p>
+CoServe is a cooperative gig services platform
+that connects households with local service providers.
+Our mission is to encourage local employment,
+community cooperation and easy access to services.
+</p>
+<h5>SIH Problem ID: SIH26089</h5>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section text-center container" id="contact">
+<h2>Contact Us</h2>
+<p>Email: coserve@example.com</p>
+<p>Project: Cooperative Gig Services Platform</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<h5>CoServe</h5>
+<p>Connecting People. Empowering Communities.</p>
+<p>SIH26089 | Smart India Hackathon Project</p>
+</footer>
+
+<script>
+
+// SEARCH SERVICES
+function searchService() {
+    let value = document.getElementById("search")
+        .value.toLowerCase();
+
+    let services = document.querySelectorAll(".service");
+
+    services.forEach(function(item) {
+        let name = item.innerText.toLowerCase();
+
+        item.style.display =
+            name.includes(value) ? "" : "none";
+    });
+}
+
+// SELECT SERVICE
+function book(service) {
+    document.getElementById("serviceType").value = service;
+
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// BOOKING FORM
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("customer").value;
+    let service = document.getElementById("serviceType").value;
+
+    document.getElementById("message").innerText =
+        "Thank you " + name +
+        "! Your " + service +
+        " booking request has been submitted.";
+
+    this.reset();
+});
+
+// PROVIDER REGISTRATION
+document.getElementById("providerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("workerName").value;
+
+    document.getElementById("providerMessage").innerText =
+        "Welcome " + name +
+        "! Your provider registration request has been submitted.";
+
+    this.reset();
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
