@@ -1,44 +1,38 @@
-# Crave — Food, thoughtfully delivered
+# CoServe – SIH26089
 
-A polished, editorial-style food-ordering mini project with curated food photography built with **HTML5, CSS3 and vanilla JavaScript (ES6)**.
+**Project:** Cooperative Gig Services Platform for Household & Community Services
 
-## Pages / flows included
-- Home page with hero section, food categories and popular dishes
-- Explore menu with category filters, search and price sorting
-- Login / create-account demo page
-- Shopping cart drawer with quantity controls
-- Checkout with delivery details and UPI / card / cash-on-delivery selection
-- Order confirmation page
-- My orders page
+## Files
+- `index.html` – website structure and page sections
+- `styles.css` – responsive styling
+- `script.js` – search, demo booking, provider registration, feedback and dashboard interactions
 
 ## Run locally
-1. Download and unzip the project.
-2. Open `index.html` in a browser. No build tools or dependencies are required.
-3. For best results, use VS Code with the Live Server extension.
+1. Download and extract `CoServe_SIH26089.zip`.
+2. Open the extracted folder.
+3. Double-click `index.html` to open it in a browser.
+4. Internet is needed to load Bootstrap from its CDN.
 
-## Features
-- Responsive desktop, tablet and mobile layouts
-- Cart, demo user and order history saved in `localStorage`
-- Form validation for delivery and payment details
-- Interactive navigation, filters, search, sorting and toast messages
+## Publish with GitHub Pages
+1. Create a **Public** GitHub repository, for example `coserve`.
+2. Upload `index.html`, `styles.css`, `script.js`, and `README.md` to the repository root.
+3. Open **Settings → Pages**.
+4. Select **Deploy from a branch**, choose `main` and `/(root)`, then Save.
+5. Wait for GitHub Pages to publish. The project URL will usually be:
+   `https://YOUR-USERNAME.github.io/coserve/`
 
-## Important notes
-This is a front-end student demo. Login is simulated in the browser and payment is **not** processed. Do not enter real card or banking details. For a production application, connect a secure backend, authentication provider, database and payment gateway (such as Razorpay/Stripe) and never store sensitive payment details in browser storage.
+## Demo features
+- Search and filter service categories
+- Submit household service booking requests
+- Register service providers
+- Save a local demo customer profile
+- View requests and providers in the dashboard
+- Change booking status
+- Submit and view feedback
+- Contact form confirmation
 
-## GitHub submission
-Create a new GitHub repository, then run these commands in the project folder:
+## Important limitations
+This is a frontend academic prototype. Demo information is stored in the current browser using `localStorage`. It is not a production system: there is no real backend, shared database, secure authentication, identity verification, payment processing, live worker dispatch, or notifications. Data saved in one browser is not visible to another user or device. Do not enter real sensitive personal information into this demo.
 
-```bash
-git init
-git add .
-git commit -m "Build responsive Crave food delivery website"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-
-## Design refresh
-- Forest-green and warm-ivory palette with a burnt-copper accent
-- Real food photography from Unsplash (internet connection required to load images)
-- Editorial hero composition, image-led category tiles and refined menu cards
+## Technologies
+HTML5, CSS3, Bootstrap 5, JavaScript, Browser localStorage.
